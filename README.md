@@ -1,6 +1,6 @@
 # Weather Dashboard
 
-A modern, responsive weather dashboard built with React + Vite that fetches real-time weather data from the Indian API.
+A modern, responsive weather dashboard built with React + Vite that fetches real-time weather data from WeatherAPI.com.
 
 ## Features
 
@@ -11,9 +11,9 @@ A modern, responsive weather dashboard built with React + Vite that fetches real
 - ⚡ **Loading States**: Smooth loading spinner while fetching data
 - ❌ **Error Handling**: User-friendly error messages for invalid cities
 - 📱 **Responsive Design**: Works perfectly on desktop and mobile devices
-- 🎨 **Modern UI**: Beautiful gradient background with card-based design
+- 🎨 **Modern UI**: Beautiful white and dark green theme with card-based design
 - ✨ **Hover Effects**: Subtle animations and transitions
-- 🇮🇳 **Dual API Support**: Automatically tries Indian cities first, then global cities
+- � **Global Coverage**: Works for any city worldwide
 
 ## Project Structure
 
@@ -24,20 +24,33 @@ src/
     WeatherCard.jsx   # Weather display card
     Loader.jsx        # Loading spinner component
   services/
-    weatherService.js # API service for Indian API
+    weatherService.js # API service for WeatherAPI.com
   App.jsx            # Main application component
-  App.css            # Styling with modern design
+  App.css            # Styling with white and green theme
 ```
 
 ## Setup Instructions
 
-### 1. Get Indian API Key
+### 1. Clone the Repository
 
-1. Visit [Indian API Weather](https://indianapi.in/weather-api)
-2. Sign up for a free account (1000 requests included)
+```bash
+git clone <your-repository-url>
+cd weather-app
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure API Key (Optional)
+
+The app works with the demo key, but for production use:
+
+1. Visit [WeatherAPI.com](https://www.weatherapi.com/)
+2. Sign up for a free account (1 million requests/month)
 3. Get your API key from your dashboard
-
-### 2. Configure API Key
 
 Create a `.env` file in the root directory:
 
@@ -46,16 +59,10 @@ Create a `.env` file in the root directory:
 cp .env.example .env
 ```
 
-Edit the `.env` file and replace `your_indian_api_key_here` with your actual API key:
+Edit the `.env` file and replace `demo` with your actual API key:
 
 ```
-VITE_INDIAN_API_KEY=your_actual_indian_api_key_here
-```
-
-### 3. Install Dependencies
-
-```bash
-npm install
+VITE_WEATHER_API_KEY=your_actual_api_key_here
 ```
 
 ### 4. Run the Development Server
@@ -75,18 +82,16 @@ npm run build
 ## Usage
 
 1. Open the application in your browser
-2. Type a city name in the search input (e.g., "Mumbai", "Delhi", "London")
+2. Type a city name in the search input (e.g., "London", "New York", "Tokyo")
 3. Click the "Search" button or press Enter
 4. View the current weather information for that city
-
-**Note**: The app first tries to get data from Indian cities API, and if that fails, it falls back to the global weather API.
 
 ## Technologies Used
 
 - **React 19** - Modern React with functional components and hooks
 - **Vite** - Fast build tool and development server
-- **Indian API** - Real-time weather data for Indian and global cities
-- **CSS3** - Modern styling with gradients and animations
+- **WeatherAPI.com** - Real-time weather data for global cities
+- **CSS3** - Modern styling with white and dark green theme
 - **JavaScript ES6+** - Modern JavaScript features
 
 ## Features Implementation
@@ -98,20 +103,20 @@ npm run build
 - ✅ Loading and error states
 - ✅ Responsive design
 - ✅ Modern card-based UI
-- ✅ Gradient background
+- ✅ White and dark green theme
 - ✅ Hover effects and transitions
 - ✅ Clean typography
-- ✅ Dual API support (Indian + Global)
+- ✅ Global weather coverage
 
 ## API Endpoints
 
 The application fetches weather data from:
-- **Indian Cities**: `https://weather.indianapi.in/india/weather?city={city}`
-- **Global Cities**: `https://weather.indianapi.in/global/current?location={city}`
+- **Current Weather**: `https://api.weatherapi.com/v1/current.json`
 
 ## Error Handling
 
-- **404 Error**: Shows "City not found" message for invalid cities
+- **400 Error**: Shows "Invalid city name" message
+- **401 Error**: Shows "Invalid API key" message
 - **Network Errors**: Displays appropriate error messages
 - **Loading States**: Shows spinner during API calls
 - **Input Validation**: Prevents empty searches
